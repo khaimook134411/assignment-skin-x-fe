@@ -5,6 +5,8 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState, useRef, Suspense } from "react";
 import { listPosts, type Post } from "@/lib/api/post";
 import PostCard from "../components/PostCard";
+import { PostCardSkeleton } from "../components/Skeleton";
+import ChipButton from "../components/ChipButton";
 
 function HomeContent() {
   const searchParams = useSearchParams();
@@ -92,39 +94,25 @@ function HomeContent() {
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-10">
-      <h1 className="text-2xl font-semibold text-gray-900 mb-6">
-        โพสต์ทั้งหมด
-      </h1>
+      <h1 className="text-2xl font-semibold text-gray-900 mb-6">Posts</h1>
 
       {allTags.length > 0 && (
         <div className="flex flex-wrap gap-2 mb-6">
-          <button
+          <ChipButton
+            label="All"
+            state={!activeTag ? "active" : "standard"}
             onClick={() => selectTag("")}
-            className={`px-3 py-1 rounded-full text-sm border transition ${
-              !activeTag
-                ? "bg-primary text-white border-primary"
-                : "bg-white text-gray-600 border-gray-300 hover:border-primary"
-            }`}
-          >
-            ทั้งหมด
-          </button>
+          />
           {allTags.map((tag) => (
-            <button
+            <ChipButton
               key={tag}
+              label={tag}
+              state={activeTag === tag ? "active" : "standard"}
               onClick={() => selectTag(tag)}
-              className={`px-3 py-1 rounded-full text-sm border transition ${
-                activeTag === tag
-                  ? "bg-primary text-white border-primary"
-                  : "bg-white text-gray-600 border-gray-300 hover:text-primary hover:border-primary"
-              }`}
-            >
-              {tag}
-            </button>
+            />
           ))}
         </div>
       )}
-
-      {loading && <p className="text-gray-500 text-sm">กำลังโหลด...</p>}
 
       {error && (
         <p className="text-red-600 bg-red-50 rounded-lg px-4 py-3 text-sm">
@@ -133,13 +121,15 @@ function HomeContent() {
       )}
 
       {!loading && !error && posts.length === 0 && (
-        <p className="text-gray-500 text-sm">ไม่พบโพสต์</p>
+        <p className="text-gray-500 text-sm">No posts found</p>
       )}
 
       <div className="flex flex-col gap-4">
-        {posts.map((post) => (
-          <PostCard key={post.id} {...post} />
-        ))}
+        {loading
+          ? Array.from({ length: 5 }).map((_, i) => (
+              <PostCardSkeleton key={i} />
+            ))
+          : posts.map((post) => <PostCard key={post.id} {...post} />)}
       </div>
 
       {nextCursor && (
@@ -147,9 +137,9 @@ function HomeContent() {
           <button
             onClick={loadMore}
             disabled={loadingMore}
-            className="px-6 py-2 rounded-full border border-gray-300 text-sm text-gray-600 hover:border-blue-400 hover:text-blue-600 transition disabled:opacity-50"
+            className="px-6 py-2 rounded-full border border-gray-300 text-sm text-gray-600 hover:border-primary hover:text-primary transition disabled:opacity-50"
           >
-            {loadingMore ? "กำลังโหลด..." : "แสดงเพิ่มเติม"}
+            {loadingMore ? "Loading..." : "Show more"}
           </button>
         </div>
       )}
@@ -161,7 +151,11 @@ export default function Home() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-3xl mx-auto px-4 py-10">กำลังโหลด...</div>
+        <div className="max-w-3xl mx-auto px-4 py-10 flex flex-col gap-4">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <PostCardSkeleton key={i} />
+          ))}
+        </div>
       }
     >
       <HomeContent />

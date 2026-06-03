@@ -1,4 +1,5 @@
 import { Post } from "@/lib/api/post";
+import { formatDate } from "@/lib/utils";
 import Link from "next/dist/client/link";
 
 export default function PostCard(post: Post) {
@@ -17,13 +18,7 @@ export default function PostCard(post: Post) {
           {post.title}
         </p>
       </div>
-      <p className="mt-1 text-xs text-gray-400">
-        {new Date(post.createdAt).toLocaleDateString("th-TH", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })}
-      </p>
+      <p className="mt-1 text-xs text-gray-400">{formatDate(post.createdAt)}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {tags.length > 0 &&
           tags.map((tag) => (
