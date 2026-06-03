@@ -1,12 +1,15 @@
 "use client";
 
+import { getProfile, UserProfile } from "@/lib/api/auth";
+import { IconBrandDeno } from "@tabler/icons-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const router = useRouter();
-  const [loggedIn, setLoggedIn] = useState(false);
+  const [myProfile, setMyProfile] = useState<UserProfile | null>(null);
+  const [isOpenOverlay, setIsOpenOverlay] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("access_token");
@@ -14,14 +17,26 @@ export default function Navbar() {
       router.push("/login");
       return;
     }
-    setLoggedIn(true);
   }, [router]);
 
   function handleLogout() {
     localStorage.removeItem("access_token");
-    setLoggedIn(false);
     router.push("/login");
   }
+
+  const fetchProfile = async () => {
+    try {
+      const profile = await getProfile();
+      setMyProfile(profile);
+    } catch {
+      localStorage.removeItem("access_token");
+      router.push("/login");
+    }
+  };
+
+  useEffect(() => {
+    fetchProfile();
+  }, []);
 
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
@@ -34,12 +49,33 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={handleLogout}
-            className="text-sm text-gray-600 hover:text-red-600 transition cursor-pointer"
+          <div
+            onClick={() => {
+              setIsOpenOverlay(!isOpenOverlay);
+            }}
+            className="p-1 rounded-full text-gray-600 hover:text-primary transition relative"
           >
-            Logout
-          </button>
+            <IconBrandDeno />
+            {isOpenOverlay && (
+              <div className="absolute top-10 right-0 bg-white border border-gray-200 rounded-lg shadow-lg">
+                <div className="p-4">
+                  <p className="text-sm font-medium text-gray-900">
+                    {myProfile?.fullname}
+                  </p>
+                  <p className="text-xs font-medium text-gray-600">
+                    {myProfile?.email}
+                  </p>
+                </div>
+
+                <button
+                  onClick={handleLogout}
+                  className="text-sm w-full text-gray-600 hover:text-red-600 transition cursor-pointer border-t border-gray-200 py-2 px-4 text-left"
+                >
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </nav>
