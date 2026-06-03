@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { listPosts, type Post } from "@/lib/api/post";
 
-export default function Home() {
+function HomeContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const activeTag = searchParams.get("tag") ?? "";
@@ -122,5 +122,13 @@ export default function Home() {
         ))}
       </div>
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div className="max-w-3xl mx-auto px-4 py-10">กำลังโหลด...</div>}>
+      <HomeContent />
+    </Suspense>
   );
 }
