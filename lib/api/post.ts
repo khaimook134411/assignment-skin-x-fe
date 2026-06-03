@@ -11,6 +11,7 @@ export interface Post {
 
 export interface ListPostsResponse {
   data: Post[];
+  nextCursor?: string | null;
 }
 
 interface listPostParams {
@@ -19,9 +20,11 @@ interface listPostParams {
   tag?: string;
 }
 
-export async function listPosts(params: listPostParams): Promise<Post[]> {
+export async function listPosts(
+  params: listPostParams
+): Promise<{ posts: Post[]; nextCursor: string | null }> {
   const { data } = await apiClient.get<ListPostsResponse>(`/posts`, { params });
-  return data.data;
+  return { posts: data.data, nextCursor: data.nextCursor ?? null };
 }
 
 export async function getPost(id: string): Promise<Post> {
