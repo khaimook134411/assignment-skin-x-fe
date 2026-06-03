@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { register } from "@/lib/api/auth";
+import Input from "@/app/components/Input";
 
 export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
@@ -44,81 +45,44 @@ export default function RegisterPage() {
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-      <h1 className="text-2xl font-semibold text-gray-900 mb-2">สมัครสมาชิก</h1>
+      <h1 className="text-2xl font-semibold text-gray-900 mb-2">Register</h1>
       <p className="text-sm text-gray-500 mb-6">
-        มีบัญชีแล้ว?{" "}
-        <Link href="/login" className="text-blue-600 hover:underline">
-          เข้าสู่ระบบ
+        have an account?{" "}
+        <Link href="/login" className="text-primary hover:underline">
+          Log in
         </Link>
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-black">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="name" className="text-sm font-medium text-gray-700">
-            ชื่อ
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            placeholder="ชื่อ-นามสกุล"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label htmlFor="email" className="text-sm font-medium text-gray-700">
-            อีเมล
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="you@example.com"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor="password"
-            className="text-sm font-medium text-gray-700"
-          >
-            รหัสผ่าน
-          </label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            required
-            autoComplete="new-password"
-            placeholder="••••••••"
-            minLength={8}
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor="confirmPassword"
-            className="text-sm font-medium text-gray-700"
-          >
-            ยืนยันรหัสผ่าน
-          </label>
-          <input
-            id="confirmPassword"
-            name="confirmPassword"
-            type="password"
-            required
-            autoComplete="new-password"
-            placeholder="••••••••"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
-          />
-        </div>
+        <Input
+          label="Full Name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          placeholder="John Doe"
+        />
+        <Input
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+        />
+        <Input
+          label="Password"
+          name="password"
+          type="password"
+          autoComplete="new-password"
+          placeholder="••••••••"
+          minLength={8}
+        />
+        <Input
+          label="Confirm Password"
+          name="confirmPassword"
+          type="password"
+          autoComplete="new-password"
+          placeholder="••••••••"
+        />
 
         {error && (
           <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">
@@ -129,9 +93,9 @@ export default function RegisterPage() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition"
+          className="mt-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-primary/80 disabled:opacity-60 transition"
         >
-          {loading ? "กำลังสมัครสมาชิก..." : "สมัครสมาชิก"}
+          {loading ? "Registering..." : "Register"}
         </button>
       </form>
     </div>

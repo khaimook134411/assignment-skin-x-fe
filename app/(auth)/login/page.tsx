@@ -33,18 +33,18 @@ export default function LoginPage() {
 
   return (
     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-      <h1 className="text-2xl font-semibold text-gray-900 mb-2">เข้าสู่ระบบ</h1>
+      <h1 className="text-2xl font-semibold text-gray-900 mb-2">Login</h1>
       <p className="text-sm text-gray-500 mb-6">
-        ยังไม่มีบัญชี?{" "}
-        <Link href="/register" className="text-blue-600 hover:underline">
-          สมัครสมาชิก
+        No account?{" "}
+        <Link href="/register" className="text-primary hover:underline">
+          Create one
         </Link>
       </p>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-black">
         <div className="flex flex-col gap-1">
           <label htmlFor="email" className="text-sm font-medium text-gray-700">
-            อีเมล
+            Email
           </label>
           <input
             id="email"
@@ -53,7 +53,7 @@ export default function LoginPage() {
             required
             autoComplete="email"
             placeholder="you@example.com"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+            className="rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
           />
         </div>
 
@@ -62,7 +62,7 @@ export default function LoginPage() {
             htmlFor="password"
             className="text-sm font-medium text-gray-700"
           >
-            รหัสผ่าน
+            Password
           </label>
           <input
             id="password"
@@ -71,7 +71,7 @@ export default function LoginPage() {
             required
             autoComplete="current-password"
             placeholder="••••••••"
-            className="rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+            className="rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
           />
         </div>
 
@@ -84,9 +84,9 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60 transition"
+          className="mt-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-primary/80 disabled:opacity-60 transition"
         >
-          {loading ? "กำลังเข้าสู่ระบบ..." : "เข้าสู่ระบบ"}
+          {loading ? "Logging in..." : "Log in"}
         </button>
       </form>
     </div>
